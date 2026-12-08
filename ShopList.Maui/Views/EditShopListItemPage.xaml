@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:ShopList.Maui.ViewModels"
              x:Class="ShopList.Maui.Views.EditShopListItemPage"
              Title="Nuevo Artículo"
              BackgroundColor="White">
-    <Grid
+    <ContentPage.BindingContext>
+        <viewmodels:EditShopListItemViewModel/>
+    </ContentPage.BindingContext>
+
+<Grid
         Padding="16,0">
         <VerticalStackLayout
             Spacing="8">
             <Label
-                Text="Artículo a comprar:"
+                Text="{Binding Path=Item.Nombre}"
                 TextColor="Black"/>
             <Entry
+                Text="{Binding Path=Item.Nombre}"
                 Placeholder="Ejemplo: Manzanas"
                 BackgroundColor="WhiteSmoke"
                 TextColor="Black"/>
@@ -20,11 +26,13 @@
                 TextColor="Black"/>
             <Entry
                 BackgroundColor="WhiteSmoke"
+                Text="{Binding Path=Item.Cantidad}"
                 TextColor="Black"
                 Keyboard="Numeric"
                 ClearButtonVisibility="WhileEditing"/>
             <HorizontalStackLayout>
                 <CheckBox
+                    IsChecked="{Binding Path=Item.Comprado}"
                     Color="LightGray"/>
                 <Label
                     Text="Comprado"
@@ -33,6 +41,7 @@
             </HorizontalStackLayout>
             <Button
                 Text="Guardar"
+                Command="{Binding Path=SaveCommand}"
                 Margin="0,24,0,0"/>
         </VerticalStackLayout>
     </Grid>
