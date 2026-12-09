@@ -69,7 +69,7 @@ namespace ShopList.Maui.Data
             using var query = connection.CreateCommand();
             query.CommandText = @"SELECT * FROM ShopListItems";
             query.CommandText =
-            ÑÑquery.CommandText = @"INSERT INTO ShopListItems
+            query.CommandText = @"INSERT INTO ShopListItems
                         (Nombre, Cantidad, Comprado)
                         VALUES ($nombre, $cantidad, $comprado);";
             query.Parameters.AddWithValue("$nombre", item.Nombre);
